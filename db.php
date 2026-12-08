@@ -5,5 +5,6 @@ function connectDB()
     $dbh = new PDO($config['dsn'], $config['username'], $config['password']); 
     $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); 
     return $dbh; 
+    
 } 
 ?> 
