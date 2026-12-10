@@ -6,7 +6,7 @@ if (isset($_POST["login"])) {
     if (authenticate($_POST["username"], $_POST["password"]) ==1) { 
         $_SESSION["username"] = $_POST["username"];
         session_start();
-        header("LOCATION:main.php");
+        header("LOCATION:cust_main.php");
         exit;
     } else {
         echo "<p style='color:red'>incorrect username and password</p>";
