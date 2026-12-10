@@ -38,8 +38,11 @@ table, th, td {
 </style>
 <?php
 require "db.php";
-if (isset($_POST["product_id"])) {
-    $product = get_products($_SESSION["product_id"]);
+
+
+if (isset($_POST["username"])) {
+    $ids = get_ids();
+    $product = get_products($ids);
 
 
 ?>
@@ -51,7 +54,7 @@ if (isset($_POST["product_id"])) {
         <th>price</th>
         <th>threshold</th>
         <th>status</th>
-        <th> </th>
+        <th> select </th>
         </tr>
 
 <?php
