@@ -37,6 +37,16 @@
 		}
 	}
 
+	function get_ids(){
+		try{
+			$dbh = connectDB();
+			$statement = $dbh-> prepare("SELECT product_id form Product");
+			$statement->execute();
+			retunr $statement->fetchAll();
+			$dbh = null;
+			
+		}
+	}
 	function get_products($product_id)
 	{
 		//connect to database
