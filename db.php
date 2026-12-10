@@ -43,7 +43,7 @@
 		//retrieve the data and display
 		try {
 			$dbh = connectDB();
-			$statement = $dbh->prepare("SELECT product_id, name, category, price, stock_quanity, threshold, status  FROM Product where &product_id =
+			$statement = $dbh->prepare("SELECT product_id, name, category, price, stock_quantity, threshold, status  FROM Product where product_id =
 						:product_id ");
 			$statement->bindParam(":product_id", $product_id);
 			$statement->execute();
