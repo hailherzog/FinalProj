@@ -26,15 +26,15 @@
 		}
 	}
 
-	function get_accounts($user)
+	function get_products($product_id)
 	{
 		//connect to database
 		//retrieve the data and display
 		try {
 			$dbh = connectDB();
-			$statement = $dbh->prepare("SELECT account_no, balance FROM lab8_accounts where username =
-						:username ");
-			$statement->bindParam(":username", $user);
+			$statement = $dbh->prepare("SELECT product_id, name, category, price, stock_quanity, threshold, status  FROM Product where product_id =
+						:product_id ");
+			$statement->bindParam(":product_id", $product_id);
 			$statement->execute();
 			return $statement->fetchAll();
 			$dbh = null;
