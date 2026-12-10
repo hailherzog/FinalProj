@@ -26,7 +26,7 @@ if (!isset($_SESSION["username"])) {
 $user = $_SESSION["username"];
 echo '<h>Employee Main Page</h>';
 echo '<p>Products</p>';
-echo "<p>Select a product to change its price, restock it, also view it's history</p>";
+echo "<p>Select a product to change its price, restock it, or view it's history</p>";
 
 
 ?>
