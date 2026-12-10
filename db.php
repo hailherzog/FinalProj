@@ -7,19 +7,30 @@
 		return $dbh;
 	}
 
-	function authenticate($user, $passwd) {
+	function authenticate($user, $passwd, $employee) {
 		try {
 			$dbh = connectDB();
 			$hashed = hash('sha256', $passwd); //Use PHP's hash function, same as sha2()
-			$statement = $dbh->prepare("SELECT count(*) FROM Customer ".
+			if ($employee) {
+				echo "checking employee";
+				$statement = $dbh->prepare("SELECT count(*) FROM Employee ".
 						"where username = :username and password = :password");
-			$statement->bindParam(":username", $user);
-			$statement->bindParam(":password", $hashed);
-			$result = $statement->execute();
-			$row=$statement->fetch();
-			$dbh=null;
-
-			return $row[0];
+				$statement->bindParam(":username", $user);
+				$statement->bindParam(":password", $hashed);
+				$result = $statement->execute();
+				$row=$statement->fetch();
+				$dbh=null;
+				return $row[0];
+			} else {
+				$statement = $dbh->prepare("SELECT count(*) FROM Customer ".
+						"where username = :username and password = :password");
+				$statement->bindParam(":username", $user);
+				$statement->bindParam(":password", $hashed);
+				$result = $statement->execute();
+				$row=$statement->fetch();
+				$dbh=null;
+				return $row[0];
+			}
 		}catch (PDOException $e) {
 			print "Error!" . $e->getMessage() . "<br/>";
 			die();
