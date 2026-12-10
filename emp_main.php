@@ -26,8 +26,59 @@ if (!isset($_SESSION["username"])) {
 $user = $_SESSION["username"];
 echo '<h>Employee Main Page</h>';
 echo '<p>Products</p>';
-echo '<p>Select a product to change it's price, restock it, or view it's history</p>';
+echo "<p>Select a product to change its price, restock it, also view it's history</p>";
 
+
+?>
+<style>
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+</style>
+<?php
+require "db.php";
+if (isset($_POST["product"])) {
+    $product = get_product($_SESSION["username"]);
+
+
+?>
+    <table>
+        <tr>
+        <th>id</th>
+        <th>product</th>
+        <th>category</th>
+        <th>price</th>
+        <th>threshold</th>
+        <th>status</th>
+        <th> </th>
+        </tr>
+
+<?php
+
+    foreach ($product as $row) {
+
+        echo "<tr>";
+
+        echo "<td>" . $row[0] . "</td>";
+
+        echo "<td>" . $row[1] . "</td>";
+
+        echo "<td>" . $row[2] . "</td>";
+
+        echo "<td>" . $row[3] . "</td>";
+
+        echo "<td>" . $row[4] . "</td>";
+
+        echo "<td>" . $row[5] . "</td>";
+
+        echo "<td>" . $row[6] . "</td>";
+
+        echo "<td>" . "select" . "</td>";
+        echo"</tr>";
+        }
+        echo "</table>";
+    }   
 ?>
 
 
