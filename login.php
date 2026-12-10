@@ -11,21 +11,26 @@ if (isset($_POST["login"])) {
     } else {
         echo "<p style='color:red'>incorrect username and password</p>";
     }
-if(isset($_POST["logout"])){
-    session_destroy();
+}
 
+if (isset($_POST["newCustomer"])) {
+    header("LOCATION:new_cust.php");
 }
-}
+
 ?>
 <html>
-<body>
-<form method="post" action="login.php">
-    <fieldset>
-    <legand> Insert Creditentials <br></legand>
-    username: <input type="text" name="username"><br>
-    password: <input type="password" name="password"><br>
-  <input type="submit" name="login" value="login">
-</fieldset>
-</form>
-</body>
+    <head>
+        <title>Login</title>
+    </head>
+    <body>
+        <form method="post" action="login.php">
+            <fieldset>
+                <legand> Login or Create New Account: </legand><br>
+                username: <input type="text" name="username"><br>
+                password: <input type="password" name="password"><br>
+                <input type="submit" name="login" value="Login"> <br>
+                <input type="submit" name="newCustomer" value="New Account"> 
+            </fieldset>
+        </form>
+    </body>
 </html>
