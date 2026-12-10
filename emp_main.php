@@ -39,7 +39,7 @@ table, th, td {
 <?php
 require "db.php";
 if (isset($_POST["product"])) {
-    $product = get_product($_SESSION["username"]);
+    $product = get_product($_SESSION["product_id"]);
 
 
 ?>
