@@ -24,9 +24,9 @@ if (!isset($_SESSION["username"])) {
 
 
 $user = $_SESSION["username"];
-echo '<h>Employee Main Page</h>';
-echo '<p>Products</p>';
-echo "<p>Select a product to change its price, restock it, or view it's history</p>";
+echo '<p>Employee Main Page</p>';
+//echo '<p>Products</p>';
+//echo "<p>Select a product to change its price, restock it, or view it's history</p>";
 
 
 ?>
@@ -39,7 +39,7 @@ table, th, td {
 <?php
 require "db.php";
 if (isset($_POST["product"])) {
-    $product = get_product($_SESSION["username"]);
+    //$product = get_product($_SESSION["username"]);
 
 
 ?>
