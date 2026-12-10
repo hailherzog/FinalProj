@@ -104,6 +104,45 @@
 	*/
 
 	function unique_user($username) {
+		try {
+			$dbh = connectDB();
+			$statement = $dbh->prepare('SELECT 1 FROM Customer WHERE username = :username LIMIT 1');
+			$statement->bindParam(":username", $username);
+			$statement->execute();
 
+			if($statement->fetchColumn()) {
+				echo "<p style='color:red'>Username is already taken. Please select a new one.</p>";
+				return 0;
+			} else {
+				return 1;
+			}
+		} catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
+		}
+	}
+
+	function create_cust($firs, $las, $email, $addrs, $username, $passwd) {
+		try {
+			$dbh = connectDB();
+			$hashed = hash('sha256', $passwd);
+			$statement = $dbh->prepare("SELECT COALESCE(MAX(customer_id), 1) + 1 FROM Customer");
+			$statement->execute();
+			$id = $statement->fetchColumn();
+
+			$statement = $dbh->prepare("INSERT INTO Customer VALUES(:id, :email, :username, :passwd, :addrs, :las, :firs)");
+			$statement->bindParam(":id", $id);
+			$statement->bindParam(":email", $email);
+			$statement->bindParam(":username", $username);
+			$statement->bindParam(":passwd", $hashed);
+			$statement->bindParam(":addrs", $addrs);
+			$statement->bindParam(":las", $las);
+			$statement->bindParam(":firs", $firs);
+			$statement->execute();
+
+		} catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
+		}
 	}
 ?>

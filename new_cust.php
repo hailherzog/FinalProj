@@ -1,6 +1,14 @@
 <?php
+require "db.php"; 
+session_start();
+
 if (isset($_POST["register"])) {
-    //need to check if username 
+    if (unique_user($_POST["username"]) == 1) {
+        create_cust($_POST["first"], $_POST["last"], $_POST["email"], $_POST["address"], $_POST["username"], $_POST["password"]);
+        $_SESSION["username"] = $_POST["username"];
+        header("LOCATION:cust_main.php");
+        exit;
+    }
 }
 
 if (isset($_POST["cancel"])) {
