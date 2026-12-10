@@ -1,5 +1,7 @@
 <?php
-
+if (isset($_POST["register"])) {
+    //need to check if username 
+}
 
 if (isset($_POST["cancel"])) {
     header("LOCATION:login.php");
@@ -30,7 +32,7 @@ if (isset($_POST["cancel"])) {
                 <input type="text" name="username" required>
 
                 <label for="password">Password:</label>
-                <input type="text" name="password" required>
+                <input type="password" name="password" required>
 
                 <input type="submit" name="cancel" value="Cancel Registration" formnovalidate Style="background-color:LightCoral;">
                 <input type="submit" name="register" value="Register Account" Style="background-color:Chartreuse;">

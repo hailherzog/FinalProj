@@ -1,7 +1,7 @@
 <?php
 	function connectDB()
 	{
-		$config = parse_ini_file("/local/my_web_files/kmhibbel/db.ini"); 
+		$config = parse_ini_file("/local/my_web_files/kmhibbel/finalProj/db.ini"); 
 		$dbh = new PDO($config['dsn'], $config['username'], $config['password']);
 		$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		return $dbh;
@@ -11,7 +11,7 @@
 		try {
 			$dbh = connectDB();
 			$hashed = hash('sha256', $passwd); //Use PHP's hash function, same as sha2()
-			$statement = $dbh->prepare("SELECT count(*) FROM lab8_customer ".
+			$statement = $dbh->prepare("SELECT count(*) FROM Customer ".
 						"where username = :username and password = :password");
 			$statement->bindParam(":username", $user);
 			$statement->bindParam(":password", $hashed);
@@ -25,6 +25,7 @@
 			die();
 		}
 	}
+
 	function get_accounts($user)
 	{
 		//connect to database
@@ -43,6 +44,7 @@
 		}
 	};
 
+	/*
 	function transfer($from, $to, $amount, $user)
 		{
 		try {
@@ -98,5 +100,10 @@
 			$dbh->rollBack();
 			echo "Failed: " . $e->getMessage();
 		}
+	}
+	*/
+
+	function unique_user($username) {
+
 	}
 ?>
