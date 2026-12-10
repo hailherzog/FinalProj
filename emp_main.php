@@ -38,7 +38,7 @@ table, th, td {
 </style>
 <?php
 require "db.php";
-if (isset($_POST["product"])) {
+if (isset($_POST["product_id"])) {
     $product = get_products($_SESSION["product_id"]);
 
 
