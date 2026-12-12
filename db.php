@@ -42,8 +42,9 @@
 			$dbh = connectDB();
 			$statement = $dbh-> prepare("SELECT product_id FROM Product");
 			$statement->execute();
-			return $statement->fetchAll();
 			$dbh = null;
+			return $statement->fetchAll(PDO::FETCH_COLUMN);
+			
 			
 		} catch (PDOException $e) {
 			print "Error!" . $e->getMessage() . "<br/>";
@@ -56,17 +57,17 @@
 		//retrieve the data and display
 		try {
 			$dbh = connectDB();
-			$statement = $dbh->prepare("SELECT product_id, name, category, price, stock_quantity, threshold, status  FROM Product where product_id =
+			$statement = $dbh->prepare("SELECT product_id, name, category, price, stock_quantity, advised_threshold, status  FROM Product where product_id =
 						:product_id ");
-			$statement->bindParam(":product_id", $product_id);
+			$statement->bindParam(':product_id', $product_id);
 			$statement->execute();
-			return $statement->fetchAll();
+			return $statement->fetch(PDO::FETCH_ASSOC);
 			$dbh = null;
 		} catch (PDOException $e) {
-			print "Error!" . $e->getMessage() . "<br/>";
+			print "Error! " . $e->getMessage() . "<br/>";
 			die();
 		}
-	};
+	}
 
 	/*
 	function transfer($from, $to, $amount, $user)

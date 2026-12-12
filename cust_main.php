@@ -45,6 +45,17 @@
 
             ?>
         </header>
+        <main>
+            <?php
+                require "db.php";
+                $ids = get_ids();
+
+                foreach ($ids as $id) {
+                    $product = get_products($id);
+                    echo $product['name'];
+                }
+            ?>
+        </main>
     </body>
 </html>
 
