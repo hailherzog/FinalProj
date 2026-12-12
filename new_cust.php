@@ -6,6 +6,7 @@ if (isset($_POST["register"])) {
     if (unique_user($_POST["username"]) == 1) {
         create_cust($_POST["first"], $_POST["last"], $_POST["email"], $_POST["address"], $_POST["username"], $_POST["password"]);
         $_SESSION["username"] = $_POST["username"];
+        $_SESSION["customer_id"] = get_cust_id($_POST["username"]);
         header("LOCATION:cust_main.php");
         exit;
     }
