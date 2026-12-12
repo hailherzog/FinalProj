@@ -112,6 +112,18 @@
 		}
 	}
 
+	function get_cart($customer_id) {
+
+	}
+
+	function add_to_cart($customer_id, $product_id) {
+		
+	}
+
+	function get_orders($customer_id) {
+	
+	}
+
 	/*
 	function transfer($from, $to, $amount, $user)
 		{

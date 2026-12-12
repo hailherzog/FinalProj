@@ -37,6 +37,12 @@ h1 {
     margin-top: auto;
 }
 
+.back {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+}
+
 .cart-icon {
     width: 40px;
     margin: 5px;

@@ -21,6 +21,10 @@
                     header("Location: cart.php");
                 }
 
+                if (isset($_POST["add-cart"])) {
+                    
+                }
+
                 if (!isset($_SESSION["username"])) {
                     ?>
                     <div class="header-right">
@@ -108,8 +112,8 @@
                                     echo '<p class="product-words">'.$product['price'].'</p>';
                                     if (isset($_SESSION["username"])) {
                                         ?>
-                                            <form class="cart-button">
-                                                <input type="submit" name="cart" value="Add To Cart">
+                                            <form class="cart-button" method="post" action="cust_main.php">
+                                                <input type="submit" name="add-cart" value="Add To Cart">
                                             </form>
                                         <?php
                                     }
