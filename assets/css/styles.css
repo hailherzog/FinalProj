@@ -26,3 +26,34 @@ h1 {
     gap: 10px;
 }
 
+.product-browse {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 50px;
+    gap: 50px;
+}
+
+.product {
+    border: 2px black solid;
+}
+
+.product-image {
+    width: 300px;
+    height: auto;
+}
+
+.product-words {
+    text-align: center;
+}
+
+.cart-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+
+

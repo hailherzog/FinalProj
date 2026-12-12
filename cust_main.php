@@ -45,14 +45,33 @@
 
             ?>
         </header>
-        <main>
+        <main class="product-browse">
             <?php
                 require "db.php";
                 $ids = get_ids();
 
                 foreach ($ids as $id) {
                     $product = get_products($id);
-                    echo $product['name'];
+                    if ($product['status']){ 
+                        ?>
+                        <div class="product">
+                            <?php
+                                echo '<img class="product-image" src = "'.$product['image'].'" alt="picture of a '. $product['description'].'">';
+                                echo '<p class="product-words"><strong>'.$product['name'].'</strong></p>';
+                                echo '<p class="product-words">'.$product['description'].'</p>';
+                                echo '<hr>';
+                                echo '<p class="product-words">'.$product['price'].'</p>';
+                                if (isset($_SESSION["username"])) {
+                                    ?>
+                                        <form class="cart-button">
+                                            <input type="submit" name="cart" value="Add To Cart">
+                                        </form>
+                                    <?php
+                                }
+                            ?>
+                        </div>
+                        <?php
+                    }
                 }
             ?>
         </main>
