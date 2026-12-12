@@ -40,66 +40,63 @@ table, th, td {
 <html>        
 <body>
 
-<?php
-require "db.php";
 
+    <?php
+        require "db.php";
+        $ids = get_ids();
 
-if (!isset($_SESSION["username"])) {
-    $ids = get_ids();
-    $product = get_products($ids[0]['product_id']);
+    ?>
+        <table>
+            <tr>
+                <th>  id  </th>
+                <th>  product  </th>
+                <th>  category  </th>
+                <th>  price  </th>
+                <th>  stock  </th>
+                <th>  threshold  </th>
+                <th>  status  </th>
+                <th>  select  </th>
+            </tr>
+    <?php
+        foreach($ids as $id){
+            $product= get_productS($id);
+            echo "<tr>";
 
+            echo "<td>" . $product['product_id'] . "</td>";
+            
+            echo "<td>" . $product['name']  . "</td>";
 
-?>
-    <table>
-        <tr>
-        <th>id</th>
-        <th>product</th>
-        <th>category</th>
-        <th>price</th>
-        <th>stock</th>
-        <th>threshold</th>
-        <th>status</th>
-        <th> select </th>
-        </tr>
+            echo "<td>" . $product['category']  . "</td>";
 
-<?php
+            echo "<td>" . $product['price']  . "</td>";
 
-    foreach ($product as $row) {
+            echo "<td>" . $product['stock_quantity']  . "</td>";
 
-        echo "<tr>";
+            echo "<td>" . $product['advised_threshold']  . "</td>";
 
-        echo "<td>" . $row[0] . "</td>";
+            //echo "<td>" . $product['status']  . "</td>";
+            if($product["status"]==0)
+                echo "<td>" . "inactive". "</td>";
+            else
+                echo "<td>" . "active". "</td>";
 
-        echo "<td>" . $row[1] . "</td>";
+            echo "<td>" . "select" . "</td>";
+            echo"</tr>";
 
-        echo "<td>" . $row[2] . "</td>";
-
-        echo "<td>" . $row[3] . "</td>";
-
-        echo "<td>" . $row[4] . "</td>";
-
-        echo "<td>" . $row[5] . "</td>";
-
-        echo "<td>" . $row[6] . "</td>";
-
-        echo "<td>" . "select" . "</td>";
-        echo"</tr>";
         }
-        echo "</table>";
-    }   
-?>
+    ?>
+
+            
 
 
 
 
-    <div style=" display: flex; gap: 10px;">
-    <form method="post" action="bankoperation.php">
-         <input type="submit" name="transfer" value="transfer">
-    </form>
+   
 
-    <form method="post" action="bankoperation.php">
-        <input type="submit" name="accounts" value="accounts">
-    </form>
+
+
+
+    
 
 </body>
 </html>
