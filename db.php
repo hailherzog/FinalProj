@@ -37,6 +37,16 @@
 		}
 	}
 
+	function get_cust_id($username) {
+		$dbh = connectDB();
+		$statement = $dbh->prepare("SELECT customer_id FROM Customer where username = :username");
+		$statement->bindParam(":username", $username);
+		$result = $statement->execute();
+		$row=$statement->fetch();
+		$dbh=null;
+		return $row[0];
+	}
+
 	function get_ids(){
 		try{
 			$dbh = connectDB();
@@ -101,7 +111,7 @@
 			die();
 		}
 	}
-	
+
 	/*
 	function transfer($from, $to, $amount, $user)
 		{

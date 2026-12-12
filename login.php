@@ -9,6 +9,7 @@ if (isset($_POST["login"])) {
             header("LOCATION:emp_main.php");
         } else {
             header("LOCATION:cust_main.php");
+            $_SESSION["customer_id"] = get_cust_id($_POST["username"]);
         }
        
         exit;
