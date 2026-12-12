@@ -55,7 +55,7 @@ table, th, td {
                 <th>  stock  </th>
                 <th>  threshold  </th>
                 <th>  status  </th>
-                <th>  select  </th>
+                <th>    </th>
             </tr>
     <?php
         foreach($ids as $id){
@@ -84,19 +84,30 @@ table, th, td {
             echo"</tr>";
 
         }
+
     ?>
 
+
+
             
-
-
-
-
-   
-
 
 
 
     
 
 </body>
+<main>
+    
+
+<div class="Update Product">
+    <?php
+        echo'<p> product </p>';
+        
+    ?>
+</div>
+   
+
+
+
+</main>
 </html>
