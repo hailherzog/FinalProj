@@ -32,7 +32,6 @@
             ?>
                 <div class="header-right">
                     <div class="logout">
-
                         <?php echo '<p> Welcome ' .$_SESSION["username"].'</p>'; ?>
                         <form method="post" action = "cust_main.php">
                             <input type="submit" value="logout" name="logout">
@@ -44,6 +43,7 @@
                     </form> 
 
                     <form method="post" action = "cust_main.php" class="cart">
+                        <img class="cart-icon" src="assets/img/cart.png" alt="cart icon">
                         <input type="submit" value="cart" name="cart">
                     </form>
                 </div>  
