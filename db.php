@@ -88,6 +88,20 @@
 			die();
 		}
 	}
+
+	function get_categories(){
+		try{
+			$dbh = connectDB();
+			$statement = $dbh-> prepare("SELECT name FROM Category");
+			$statement->execute();
+			$dbh = null;
+			return $statement->fetchAll(PDO::FETCH_COLUMN);
+		} catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
+		}
+	}
+	
 	/*
 	function transfer($from, $to, $amount, $user)
 		{

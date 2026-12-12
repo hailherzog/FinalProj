@@ -22,7 +22,7 @@
                     ?>
                     <form method="post" action = "cust_main.php" class="logout">
                         <input type="submit" value="login" name="logout">
-                    </form> 
+                    </form>
             <?php
                 }  else {
             ?>
@@ -45,35 +45,70 @@
 
             ?>
         </header>
-        <main class="product-browse">
+        <main>
             <?php
-                require "db.php";
-                $ids = get_ids();
+            require "db.php";
 
+            $checked = $_POST['selected_cats'] ?? [];
+
+            /*
+            if (isset($_POST['filter'])) {
+                if (!empty($_POST['selected_cats'])) {
+                    $checked = $_POST['selected_cats'];
+                } else {
+                    $checked = [];
+                }
+            }
+            */
+
+            ?>
+            <form method="post" action="cust_main.php" class="filter">
+                <p class="filter-id"><strong>Filters:</strong></p>
+                <?php
+                $categories = get_categories();
+                foreach ($categories as $category) {
+                    echo '<div class="cat">';
+                        $is_checked = in_array($category, $checked) ? 'checked' : '';
+                        echo '<input type="checkbox" name="selected_cats[]" value="'.$category.'" '.$is_checked.'>';
+                        echo '<label>'.$category.'</label>';
+                    echo '</div>';
+                }
+                ?>
+                <input type="submit" value="Apply Filters" name="filter">
+            </form> 
+
+            <section  class="product-browse">
+                <?php
+
+                $ids = get_ids();
+                
                 foreach ($ids as $id) {
                     $product = get_products($id);
                     if ($product['status']){ 
-                        ?>
-                        <div class="product">
-                            <?php
-                                echo '<img class="product-image" src = "'.$product['image'].'" alt="picture of a '. $product['description'].'">';
-                                echo '<p class="product-words"><strong>'.$product['name'].'</strong></p>';
-                                echo '<p class="product-words">'.$product['description'].'</p>';
-                                echo '<hr>';
-                                echo '<p class="product-words">'.$product['price'].'</p>';
-                                if (isset($_SESSION["username"])) {
-                                    ?>
-                                        <form class="cart-button">
-                                            <input type="submit" name="cart" value="Add To Cart">
-                                        </form>
-                                    <?php
-                                }
+                        if(in_array($product['category'], $checked) || $checked == []) {
                             ?>
-                        </div>
-                        <?php
+                            <div class="product">
+                                <?php
+                                    echo '<img class="product-image" src = "'.$product['image'].'" alt="picture of a '. $product['description'].'">';
+                                    echo '<p class="product-words"><strong>'.$product['name'].'</strong></p>';
+                                    echo '<p class="product-words">'.$product['description'].'</p>';
+                                    echo '<hr>';
+                                    echo '<p class="product-words">'.$product['price'].'</p>';
+                                    if (isset($_SESSION["username"])) {
+                                        ?>
+                                            <form class="cart-button">
+                                                <input type="submit" name="cart" value="Add To Cart">
+                                            </form>
+                                        <?php
+                                    }
+                                ?>
+                            </div>
+                            <?php
+                        }
                     }
                 }
-            ?>
+                ?>
+            </section>
         </main>
     </body>
 </html>
