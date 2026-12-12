@@ -18,27 +18,35 @@
                 }
 
                 if (!isset($_SESSION["username"])) {
-                    echo '<p align="right"> Login in for full functionality</p>';
                     ?>
-                    <form method="post" action = "cust_main.php" class="logout">
-                        <input type="submit" value="login" name="logout">
-                    </form>
+                    <div class="header-right">
+                        <div class="logout"> 
+                            <p> Login in for full functionality</p>
+                            <form method="post" action = "cust_main.php">
+                                <input type="submit" value="login" name="logout">
+                            </form>
+                        </div>
+                    </div>
             <?php
                 }  else {
             ?>
+                <div class="header-right">
                     <div class="logout">
 
                         <?php echo '<p> Welcome ' .$_SESSION["username"].'</p>'; ?>
                         <form method="post" action = "cust_main.php">
                             <input type="submit" value="logout" name="logout">
                         </form> 
-                    
-
-                        <form method="post" action = "cust_main.php" class="cart">
-                            <input type="submit" value="cart" name="cart">
-                        </form> 
                     </div>
-                    
+
+                    <form method="post" action = "cust_main.php" class="orders">
+                        <input type="submit" value="orders" name="orders">
+                    </form> 
+
+                    <form method="post" action = "cust_main.php" class="cart">
+                        <input type="submit" value="cart" name="cart">
+                    </form>
+                </div>  
             <?php
 
                 }

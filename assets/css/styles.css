@@ -17,20 +17,36 @@ h1 {
     text-align: center;
 }
 
-.logout {
+.header-right {
     grid-column: 3;
-    justify-self: end;
     display: flex;
     flex-direction: row;
+    justify-content: end;
+    gap: 20px;
+}
+
+.logout {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
+}
+
+.orders {
+    display: flex;
+    align-items: center;
+    justify-content:center;
+}
+
+.cart {
+    display: flex;
+    align-items: center;
+    justify-content:center;
 }
 
 .product-browse {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    
     padding: 50px;
     gap: 50px;
 }
