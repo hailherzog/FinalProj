@@ -40,11 +40,14 @@
 	function get_ids(){
 		try{
 			$dbh = connectDB();
-			$statement = $dbh-> prepare("SELECT product_id form Product");
+			$statement = $dbh-> prepare("SELECT product_id FROM Product");
 			$statement->execute();
-			retunr $statement->fetchAll();
+			return $statement->fetchAll();
 			$dbh = null;
 			
+		} catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
 		}
 	}
 	function get_products($product_id)

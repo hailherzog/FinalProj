@@ -36,13 +36,17 @@ table, th, td {
     border-collapse: collapse;
 }
 </style>
+
+<html>        
+<body>
+
 <?php
 require "db.php";
 
 
-if (isset($_POST["username"])) {
+if (!isset($_SESSION["username"])) {
     $ids = get_ids();
-    $product = get_products($ids);
+    $product = get_products($ids[0]['product_id']);
 
 
 ?>
@@ -52,6 +56,7 @@ if (isset($_POST["username"])) {
         <th>product</th>
         <th>category</th>
         <th>price</th>
+        <th>stock</th>
         <th>threshold</th>
         <th>status</th>
         <th> select </th>
@@ -85,10 +90,7 @@ if (isset($_POST["username"])) {
 ?>
 
 
-<html>
-    
-        
-<body>
+
 
     <div style=" display: flex; gap: 10px;">
     <form method="post" action="bankoperation.php">
