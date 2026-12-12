@@ -69,6 +69,25 @@
 		}
 	}
 
+	function update_products($product_id, $new_price){
+		try{
+			$dbh = connectDB();
+				$statement = $dbh->prepare("UPDATE Product SET price = $new_price where product_id = $product_id ");
+		} catch (PDOException $e) {
+			print "Error! " . $e->getMessage() . "<br/>";
+			die();
+		}
+	}
+
+	function update_stock($product_id, $new_stock){
+		try{
+			$dbh = connectDB();
+				$statement = $dbh->prepare("UPDATE Product SET  stock_quantity= $new_stock where product_id = $product_id ");
+		} catch (PDOException $e) {
+			print "Error! " . $e->getMessage() . "<br/>";
+			die();
+		}
+	}
 	/*
 	function transfer($from, $to, $amount, $user)
 		{
