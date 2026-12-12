@@ -17,6 +17,10 @@
                     exit;
                 }
 
+                if (isset($_POST["cart"])) {
+                    header("Location: cart.php");
+                }
+
                 if (!isset($_SESSION["username"])) {
                     ?>
                     <div class="header-right">
