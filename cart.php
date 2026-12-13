@@ -19,7 +19,7 @@ session_start();
                     </form> 
                 </div>
 
-                <form method="post" action = "cust_main.php" class="orders">
+                <form method="post" action = "orders.php" class="orders">
                     <input type="submit" value="orders" name="orders">
                 </form> 
 
@@ -29,7 +29,7 @@ session_start();
             </div>
         </header>
         <main>
-            
+
         </main>
     </body>
 </html>
