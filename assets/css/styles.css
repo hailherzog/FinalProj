@@ -105,3 +105,38 @@ hr {
     margin: 0;
 }
 
+.product-table {
+    border: 2px black solid;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.order-table {
+    border: 2px black solid;
+    width: 100%;
+    margin: 0 auto 24px auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.orders-container {
+    margin: 100px;
+}
+
+.table-header {
+    background-color: lightgray;
+}
+
+.pad-head {
+    padding: 10px;
+}
+
+.product-container {
+    padding: 20px;
+}
+
+.product-data {
+    text-align: center;
+}
+

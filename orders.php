@@ -30,34 +30,35 @@ require "db.php";
             </div>
         </header>
         <main>
-            <h2>Order History</h2>
+            <div class="orders-container">
+            <h2>Order History:</h2>
             <?php
                 $orders = get_orders($_SESSION['customer_id']);
                 if ($orders != []) {
                     foreach ($orders as $order) {
                         ?>
                         <table class="order-table">
-                            <tr>
-                                <th>Order #<?php echo $order['order_id']?></th>
-                                <th><?php echo $order['order_date']?></th>
-                                <th><?php echo $order['order_status']?></th>
-                                <th>$<?php echo $order['total_order_dollars']?></th>
+                            <tr class="table-header">
+                                <th class="pad-head">Order #<?php echo $order['order_id']?>:</th>
+                                <td class="pad-head"><?php echo $order['order_date']?></td>
+                                <td class="pad-head"><?php echo $order['order_status']?></td>
+                                <td class="pad-head">$<?php echo $order['total_order_dollars']?></td>
                             </tr>
                             <tr>
-                                <td>
+                                <td colspan="4" class="product-container">
                                     <table class="product-table">
-                                        <tr>
-                                            <th>Product #</th>
-                                            <th>Name</th>
-                                            <th>Price</th>
-                                            <th>Quantity</th>
+                                        <tr class="table-header">
+                                            <th class="pad-head">Product #</th>
+                                            <th class="pad-head">Name</th>
+                                            <th class="pad-head">Price</th>
+                                            <th class="pad-head">Quantity</th>
                                         </tr>
                                         <?php
                                         $products = get_ordered_products($order['order_id']);
                                         if ($products != []) {
                                             foreach($products as $product) {
                                             ?>
-                                            <tr>
+                                            <tr class="product-data">
                                                 <td><?php echo $product['product_id']?></td>
                                                 <td><?php echo $product['name']?></td>
                                                 <td><?php echo $product['price']?></td>
@@ -77,6 +78,7 @@ require "db.php";
                     echo 'No orders yet';
                 }
             ?>
+            </div>
         </main>
     </body>
 </html>
