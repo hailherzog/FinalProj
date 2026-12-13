@@ -82,7 +82,12 @@
 	function update_products($product_id, $new_price){
 		try{
 			$dbh = connectDB();
-				$statement = $dbh->prepare("UPDATE Product SET price = $new_price where product_id = $product_id ");
+				$statement = $dbh->prepare("UPDATE Product SET price = :new_price where product_id = :product_id ");
+				$statement->bindParam(':product_id', $product_id);
+				$statement->bindParam(':new_price', $new_price);
+				$statement->execute();
+				return $statement->fetch(PDO::FETCH_ASSOC);
+				$dbh = null;
 		} catch (PDOException $e) {
 			print "Error! " . $e->getMessage() . "<br/>";
 			die();
@@ -92,7 +97,12 @@
 	function update_stock($product_id, $new_stock){
 		try{
 			$dbh = connectDB();
-				$statement = $dbh->prepare("UPDATE Product SET  stock_quantity= $new_stock where product_id = $product_id ");
+				$statement = $dbh->prepare("UPDATE Product SET stock_quantity = :new_stock where product_id = :product_id ");
+				$statement->bindParam(':product_id', $product_id);
+				$statement->bindParam(':new_stock', $new_stock);
+				$statement->execute();
+				return $statement->fetch(PDO::FETCH_ASSOC);
+				$dbh = null;
 		} catch (PDOException $e) {
 			print "Error! " . $e->getMessage() . "<br/>";
 			die();
