@@ -121,7 +121,32 @@
 	}
 
 	function get_orders($customer_id) {
-	
+		$dbh = connectDB();
+		$statement = $dbh->prepare('SELECT Orders.order_id, order_status, quantity_ordered, total_order_dollars, order_date 
+									FROM Orders INNER JOIN Ordered ON Orders.order_id = Ordered.order_id
+									WHERE customer_id = :customer_id');
+		$statement->bindParam(':customer_id', $customer_id);
+		$statement->execute();
+		$dbh = null;
+		return $statement->fetchAll(PDO::FETCH_ASSOC);
+	}
+
+	function get_ordered_products($order_id) {
+		try {
+			$dbh = connectDB();
+			$statement = $dbh->prepare("SELECT DISTINCT p.product_id, p.name, ot.price, ot.quantity
+										FROM Order_tracking ot
+										INNER JOIN Change_data cd ON ot.history_id = cd.history_id
+										INNER JOIN Product p ON cd.product_id = p.product_id
+										WHERE ot.order_id = :order_id;");
+			$statement->bindParam(':order_id', $order_id);
+			$statement->execute();
+			return $statement->fetchAll(PDO::FETCH_ASSOC);
+			$dbh = null;
+		} catch (PDOException $e) {
+			print "Error! " . $e->getMessage() . "<br/>";
+			die();
+		}
 	}
 
 	/*
