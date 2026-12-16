@@ -43,7 +43,7 @@
                 }  else {
             ?>
                 <div class="header-right">
-                    <div>
+                    <div class="logout">
                         <?php echo '<p class="welcome"> Welcome ' .$_SESSION["username"].'</p>'; ?>
                         <form class="btns" method="post" action = "cust_main.php" >
                             <input type="submit" value="logout" name="logout">

@@ -17,40 +17,28 @@ if (!isset($_SESSION["username"])) {
     header("LOCATION:login.php");
 
     exit;
-}  else {
-    echo '<p align="right"> Welcome ' .$_SESSION["username"].'</p>';
+}  
 ?>
-  
-    <form method="post" action = "emp_main.php" style="text-align: right">
-        <input type="submit" value="logout" name="logout"><br>
-        <input type="submit" value="change password" name="change_pass">
-    </p>
-    </form> 
-<?php
-
-}
-
-
-
-
-
-
-$user = $_SESSION["username"];
-echo '<p>Employee Main Page</p>';
-echo '<p>Products</p>';
-echo "<p>Select a product to change its price, restock it, or view it's history</p>";
-
-
-?>
-<style>
-table, th, td {
-    border: 1px solid black;
-    border-collapse: collapse;
-}
-</style>
-
-<html>        
+<html>  
+ <head>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
 <body>
+<header>
+    <h1>H&K Online Store</h1>
+    <div class="header-right">
+        <div class="logout">
+            <?php echo '<p class="welcome"> Welcome ' .$_SESSION["username"].'</p>'; ?>
+            <form class="btns" method="post" action = "cust_main.php" >
+                <input type="submit" value="logout" name="logout">
+                <input type="submit" value="change password" name="change_pass">
+            </form> 
+        </div>
+    </div>
+</header>
+
+
+<h2 class="etitle">Select a product to change its price, restock it, or view it's history</h2>
 
 
     <?php
@@ -58,7 +46,7 @@ table, th, td {
         $ids = get_ids();
 
     ?>
-        <table>
+        <table class="etable">
             <tr>
                 <th>  id  </th>
                 <th>  product  </th>
@@ -112,6 +100,31 @@ table, th, td {
 $selectedProduct = null;
 if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $selectedProduct = get_products((int)$_GET['id']);
+    ?>
+    <h3><?php echo htmlspecialchars($selectedProduct['name']); ?></h3>
+
+    <!-- Box 1 -->
+    <div style="border: 1px solid #3d0641; padding: 10px; background: white;">
+        <form method="post" action="">
+            <p>Price: $<?php echo htmlspecialchars($selectedProduct['price']); ?></p>
+            New Price: <input type="text" name="price"><br><br>
+            <div style="text-align: right;">
+                <input type="submit" name="Change_Price" value="Change Price">
+            </div>
+        </form>
+    </div>
+
+    <!-- Box 2 -->
+    <div style="border: 1px solid #3d0641; padding: 10px; background: white;">
+        <form method="post" action="">
+            <p>Current stock: <?php echo htmlspecialchars($selectedProduct['stock_quantity']); ?></p>
+            Restock: <input type="text" name="stock"><br><br>
+            <div style="text-align: right;">
+                <input type="submit" name="Change_Stock" value="Change Stock">
+            </div>
+        </form>
+    </div>
+    <?php
 }
 ?>
 
@@ -134,27 +147,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<h3><?php echo htmlspecialchars($selectedProduct['name']); ?></h3>
 
-<!-- Box 1 -->
-<div style="border: 1px solid #3d0641; padding: 10px; background: white;">
-    <form method="post" action="">
-        <p>Price: $<?php echo htmlspecialchars($selectedProduct['price']); ?></p>
-        New Price: <input type="text" name="price"><br><br>
-        <div style="text-align: right;">
-            <input type="submit" name="Change_Price" value="Change Price">
-        </div>
-    </form>
-</div>
-
-<!-- Box 2 -->
-<div style="border: 1px solid #3d0641; padding: 10px; background: white;">
-    <form method="post" action="">
-        <p>Current stock: <?php echo htmlspecialchars($selectedProduct['stock_quantity']); ?></p>
-        Restock: <input type="text" name="stock"><br><br>
-        <div style="text-align: right;">
-            <input type="submit" name="Change_Stock" value="Change Stock">
-        </div>
-    </form>
-</div>
 

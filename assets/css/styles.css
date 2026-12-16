@@ -30,7 +30,7 @@ h1 {
     flex-direction: row;
     align-items: center;
     text-align: center;
-    gap: 10px;
+    gap: 20px;
 }
 
 .btns {
@@ -38,6 +38,7 @@ h1 {
     flex-direction: row;
     align-items: center;
     gap: 5px;
+    margin: auto;
 }
 
 .orders {
@@ -160,4 +161,7 @@ hr {
 .product-data {
     text-align: center;
 }
+
+
+
 
