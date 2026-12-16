@@ -184,6 +184,44 @@
 		}
 	}
 
+	function remove_from_cart($customer_id, $product_id) {
+		try {
+			$dbh = connectDB();
+
+			// 1. Check current quantity in the cart
+			$statement = $dbh->prepare("SELECT quantity FROM In_cart WHERE customer_id = :customer_id AND product_id = :product_id");
+			$statement->bindParam(':customer_id', $customer_id);
+			$statement->bindParam(':product_id', $product_id);
+			$statement->execute();
+
+			$row = $statement->fetch(PDO::FETCH_ASSOC);
+
+			// Stop if the item is not in the cart at all
+			if (!$row) {
+				$dbh = null;
+				return;
+			}
+
+			if ((int)$row['quantity'] <= 1) {
+				$delete = $dbh->prepare("DELETE FROM In_cart WHERE customer_id = :customer_id AND product_id = :product_id");
+				$delete->bindParam(':customer_id', $customer_id);
+				$delete->bindParam(':product_id', $product_id);
+				$delete->execute();
+			} else {
+				$update = $dbh->prepare("UPDATE In_cart SET quantity = quantity - 1 WHERE customer_id = :customer_id AND product_id = :product_id");
+				$update->bindParam(':customer_id', $customer_id);
+				$update->bindParam(':product_id', $product_id);
+				$update->execute();
+			}
+
+			$dbh = null;
+		} catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
+		}
+	}
+
+
 
 	function get_orders($customer_id) {
 		$dbh = connectDB();
