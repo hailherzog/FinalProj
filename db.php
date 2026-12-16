@@ -273,7 +273,7 @@
 		} else {
 			try {
 				$dbh = connectDB();
-				$hashed = hash('sha256', $passwd);
+				$hashed = hash('sha256', $password);
 				$statement = $dbh->prepare("UPDATE Customer set password = :password WHERE username = :username");
 				$statement->bindParam(':password', $hashed);
 				$statement->bindParam(':username', $username);
