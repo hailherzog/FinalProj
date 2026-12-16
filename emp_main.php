@@ -36,7 +36,15 @@ if (!isset($_SESSION["username"])) {
         </div>
     </div>
 </header>
-
+<main>
+<style>
+    table,th, td {
+        border: 2px purple solid;
+    }
+    main {
+        padding: 20px;
+    }
+</style>
 
 <h2 class="etitle">Select a product to change its price, restock it, or view it's history</h2>
 
@@ -234,5 +242,8 @@ if ($selectedProduct) {
 <?php
 }
 ?>
+</main>
+</body>
+</html>
 
 

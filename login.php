@@ -1,7 +1,7 @@
 <?php
 require "db.php"; 
 session_start();
-
+$_SESSION["employee"] = false;
 if (isset($_POST["employee"])) {
     $_SESSION["employee"] = TRUE;
 }
