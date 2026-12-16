@@ -5,7 +5,6 @@
     </head>
     <body>
         <header>
-            <span class = "spacer"></span>
             <h1>H&K Online Store</h1>
             <?php
                 session_start();
@@ -44,21 +43,20 @@
                 }  else {
             ?>
                 <div class="header-right">
-                    <div class="logout">
-                        <?php echo '<p> Welcome ' .$_SESSION["username"].'</p>'; ?>
-                        <form method="post" action = "cust_main.php">
-                            <input type="submit" value="logout" name="logout"><br>
+                    <div>
+                        <?php echo '<p class="welcome"> Welcome ' .$_SESSION["username"].'</p>'; ?>
+                        <form class="btns" method="post" action = "cust_main.php" >
+                            <input type="submit" value="logout" name="logout">
                             <input type="submit" value="change password" name="change_pass">
                         </form> 
                     </div>
-
+                    <div class="line">|</div>
                     <form method="post" action = "orders.php" class="orders">
                         <input type="submit" value="orders" name="orders">
                     </form> 
-
+                    <div class="line">|</div>
                     <form method="post" action = "cust_main.php" class="cart">
-                        <img class="cart-icon" src="assets/img/cart.png" alt="cart icon">
-                        <input type="submit" value="cart" name="cart">
+                        <input class="cart-btn" type="submit" value="cart" name="cart">
                     </form>
                 </div>  
             <?php
