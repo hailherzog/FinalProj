@@ -4,7 +4,6 @@ session_start();
 
 if (isset($_POST["employee"])) {
     $_SESSION["employee"] = TRUE;
-    echo 'checking employee';
 }
 
 if (isset($_POST["login"])) {
