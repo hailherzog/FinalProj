@@ -129,23 +129,79 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 ?>
 
 <?php
-// Handle form submissions at the top or bottom of the page
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     if (isset($_POST['Change_Price']) && isset($_POST['price'])) {
         $newPrice = $_POST['price'];
-        if($newPrice != NULL)
+
+        if ($newPrice != NULL) {
             update_products($selectedProduct['product_id'], $newPrice);
-            echo '<p align="right">Update done ' . htmlspecialchars($_SESSION['username']) . '</p>';
+            echo '<p align="right">Update done '
+                 . htmlspecialchars($_SESSION['username'])
+                 . '</p>';
+        }
     }
 
     if (isset($_POST['Change_Stock']) && isset($_POST['stock'])) {
         $newStock = $_POST['stock'];
-        if($newStock != NULL)
+
+        if ($newStock != NULL) {
             update_stock($selectedProduct['product_id'], $newStock);
-            echo '<p align="right">Update done ' . htmlspecialchars($_SESSION['username']) . '</p>';
+            echo '<p align="right">Update done '
+                 . htmlspecialchars($_SESSION['username'])
+                 . '</p>';
+        }
     }
+
+    
+
+    $hist = get_hist_ids($selectedProduct['product_id']);
+    
+    ?>
+
+    <table class="table">
+        <tr>
+            <th>History ID</th>
+            <th>What Changed</th>
+            <th>Old Price</th>
+            <th>New Price</th>
+            <th>Changed Price</th>
+            <th>Old Stock</th>
+            <th>New Stock</th>
+        </tr>
+
+        <?php
+        foreach ($hist as $hi) {
+
+            $product = get_product_history($hi);
+
+            echo "<tr>";
+
+            echo "<td>{$product['history_id']}</td>";
+            echo "<td>{$product['action_preformed']}</td>";
+            echo "<td>{$product['old_price']}</td>";
+            echo "<td>{$product['new_price']}</td>";
+
+            if ($product['old_price'] != 0) {
+                $percentChange =
+                    (($product['new_price'] - $product['old_price'])
+                    / $product['old_price']) * 100;
+
+                echo "<td>" . round($percentChange, 2) . "%</td>";
+            } else {
+                echo "<td>N/A</td>";
+            }
+
+            echo "<td>{$product['old_stock']}</td>";
+            echo "<td>{$product['new_stock']}</td>";
+
+            echo "</tr>";
+        }
+        ?>
+    </table>
+
+    <?php
 }
 ?>
-
 
 
