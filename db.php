@@ -139,33 +139,49 @@
 	}
 
 	function get_cart($customer_id) {
+		try{
+			$dbh = connectDB();
 
+			$statement = $dbh->prepare('SELECT product_id FROM In_cart WHERE customer_id = :customer_id');
+			$statement->bindParam(':customer_id', $customer_id);
+			$statement->execute();
+
+			return $statement->fetch(PDO::FETCH_ASSOC);
+		}catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
+		}
 	}
 
 	function add_to_cart($customer_id, $product_id) {
-		$dbh = connectDB();
+		try{
+			$dbh = connectDB();
 
-		$statement = $dbh->prepare('SELECT quantity FROM In_cart WHERE customer_id = :customer_id AND product_id = :product_id');
-		$statement->bindParam(':customer_id', $customer_id);
-		$statement->bindParam(':product_id', $product_id);
-		$statement->execute();
+			$statement = $dbh->prepare('SELECT quantity FROM In_cart WHERE customer_id = :customer_id AND product_id = :product_id');
+			$statement->bindParam(':customer_id', $customer_id);
+			$statement->bindParam(':product_id', $product_id);
+			$statement->execute();
 
-		if ($statement->fetch(PDO::FETCH_ASSOC) == false) {
-			$insert = $dbh->prepare('INSERT INTO In_cart (customer_id, product_id, quantity) VALUES (:customer_id, :product_id, 1)');
+			if ($statement->fetch(PDO::FETCH_ASSOC) == false) {
+				$insert = $dbh->prepare('INSERT INTO In_cart (customer_id, product_id, quantity) VALUES (:customer_id, :product_id, 1)');
 
-			$insert->bindParam(':customer_id', $customer_id);
-			$insert->bindParam(':product_id', $product_id);
-			$insert->execute();
+				$insert->bindParam(':customer_id', $customer_id);
+				$insert->bindParam(':product_id', $product_id);
+				$insert->execute();
 
-		} else {
+			} else {
 
-			$update = $dbh->prepare('UPDATE In_cart SET quantity = quantity + 1 WHERE customer_id = :customer_id AND product_id = :product_id');
-			$update->bindParam(':customer_id', $customer_id);
-			$update->bindParam(':product_id', $product_id);
-			$update->execute();
+				$update = $dbh->prepare('UPDATE In_cart SET quantity = quantity + 1 WHERE customer_id = :customer_id AND product_id = :product_id');
+				$update->bindParam(':customer_id', $customer_id);
+				$update->bindParam(':product_id', $product_id);
+				$update->execute();
+			}
+
+			$dbh = null;
+		} catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
 		}
-
-		$dbh = null;
 	}
 
 
