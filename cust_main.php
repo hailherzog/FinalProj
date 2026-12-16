@@ -113,10 +113,10 @@
                                     if (isset($_SESSION["username"])) {
                                         ?>
                                             <form class="cart-button" method="post" action="cust_main.php">
-                                                <input type="submit" name="add-cart" value="Add To Cart">
+                                                <input type="submit" name="<?php echo($product['product_id'])?>add-cart" value="Add To Cart">
                                             </form>
                                         <?php
-                                        if (isset($_POST["add-cart"])) {
+                                        if (isset($_POST[$product['product_id']."add-cart"])) {
                                             add_to_cart($_SESSION['customer_id'], $product['product_id']);
                                         }
                                     }

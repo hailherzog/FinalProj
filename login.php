@@ -31,6 +31,10 @@ if (isset($_POST["newCustomer"])) {
     header("LOCATION:new_cust.php");
 }
 
+if (isset($_POST["guest"])) {
+    header("LOCATION:cust_main.php");
+}
+
 ?>
 <html>
     <head>
@@ -44,6 +48,7 @@ if (isset($_POST["newCustomer"])) {
                 username: <input type="text" name="username"><br>
                 password: <input type="password" name="password"><br>
                 <input type="submit" name="login" value="Login"> <br>
+                <input type="submit" name="guest" value="Continue as Guest"> <br>
                 <input type="submit" name="newCustomer" value="New Account"> 
             </fieldset>
         </form>

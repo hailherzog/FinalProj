@@ -142,11 +142,11 @@
 		try{
 			$dbh = connectDB();
 
-			$statement = $dbh->prepare('SELECT product_id FROM In_cart WHERE customer_id = :customer_id');
+			$statement = $dbh->prepare('SELECT product_id, quantity FROM In_cart WHERE customer_id = :customer_id');
 			$statement->bindParam(':customer_id', $customer_id);
 			$statement->execute();
 
-			return $statement->fetch(PDO::FETCH_ASSOC);
+			return $statement->fetchAll(PDO::FETCH_ASSOC);
 		}catch (PDOException $e) {
 			print "Error!" . $e->getMessage() . "<br/>";
 			die();

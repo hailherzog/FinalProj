@@ -13,19 +13,20 @@ require "db.php";
             <span class = "spacer"></span>
             <h1>H&K Online Store</h1>
             <div class="header-right">
-                <div class="logout">
-                    <?php echo '<p> Welcome ' .$_SESSION["username"].'</p>'; ?>
-                    <form method="post" action = "cust_main.php">
-                        <input type="submit" value="logout" name="logout">
-                    </form> 
-                </div>
-
-                <form method="post" action = "cust_main.php" class="orders">
-                    <input type="submit" value="orders" name="orders">
+               <div class="logout">
+                <?php echo '<p class="welcome"> Welcome ' .$_SESSION["username"].'</p>'; ?>
+                <form class="btns" method="post" action = "cust_main.php" >
+                    <input type="submit" value="logout" name="logout">
+                    <input type="submit" value="change password" name="change_pass">
                 </form> 
-
+                </div>
+                <div class="line">|</div>
                 <form method="post" action = "cust_main.php" class="back">
                     <input type="submit" value="back" name="back">
+                </form>
+                <div class="line">|</div>
+                <form method="post" action = "cust_main.php" class="cart">
+                        <input class="cart-btn" type="submit" value="cart" name="cart">
                 </form>
             </div>
         </header>
