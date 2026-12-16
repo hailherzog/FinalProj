@@ -2,11 +2,20 @@
 require "db.php"; 
 session_start();
 
+if (isset($_POST["employee"])) {
+    $_SESSION["employee"] = TRUE;
+    echo 'checking employee';
+}
+
 if (isset($_POST["login"])) {
-    if (authenticate($_POST["username"], $_POST["password"], isset($_POST["employee"])) == 1) { 
+    if (authenticate($_POST["username"], $_POST["password"])) { 
         $_SESSION["username"] = $_POST["username"];
-        if (isset($_POST["employee"])) {
-            header("LOCATION:emp_main.php");
+        if ($_SESSION["employee"]) {
+            if (get_flag($_SESSION["username"]) == 1) {
+                header("LOCATION:change_pass.php");
+            } else {
+                header("LOCATION:emp_main.php");
+            }
         } else {
             header("LOCATION:cust_main.php");
             $_SESSION["customer_id"] = get_cust_id($_POST["username"]);

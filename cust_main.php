@@ -12,6 +12,7 @@
 
                 if (isset($_POST["logout"])) {
                     unset($_SESSION["username"]);
+                    unset($_SESSION["customer_id"]);
                     session_destroy();
                     header("Location: login.php");
                     exit;
@@ -19,6 +20,10 @@
 
                 if (isset($_POST["cart"])) {
                     header("Location: cart.php");
+                }
+
+                if (isset($_POST["change_pass"])) {
+                    header("Location: change_pass.php");
                 }
 
                 if (isset($_POST["add-cart"])) {
@@ -42,7 +47,8 @@
                     <div class="logout">
                         <?php echo '<p> Welcome ' .$_SESSION["username"].'</p>'; ?>
                         <form method="post" action = "cust_main.php">
-                            <input type="submit" value="logout" name="logout">
+                            <input type="submit" value="logout" name="logout"><br>
+                            <input type="submit" value="change password" name="change_pass">
                         </form> 
                     </div>
 

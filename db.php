@@ -7,12 +7,11 @@
 		return $dbh;
 	}
 
-	function authenticate($user, $passwd, $employee) {
+	function authenticate($user, $passwd) {
 		try {
 			$dbh = connectDB();
 			$hashed = hash('sha256', $passwd); //Use PHP's hash function, same as sha2()
-			if ($employee) {
-				echo "checking employee";
+			if ($_SESSION["employee"]) {
 				$statement = $dbh->prepare("SELECT count(*) FROM Employee ".
 						"where username = :username and password = :password");
 				$statement->bindParam(":username", $user);
@@ -32,6 +31,20 @@
 				return $row[0];
 			}
 		}catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
+		}
+	}
+
+	function get_flag($username) {
+		try {
+			$dbh = connectDB();
+			$statement = $dbh->prepare("SELECT flag from Employee WHERE username = :username");
+			$statement->bindParam(":username", $username);
+			$statement->execute();
+			$dbh = null;
+			return $statement->fetchColumn();
+		} catch (PDOException $e) {
 			print "Error!" . $e->getMessage() . "<br/>";
 			die();
 		}
@@ -162,64 +175,42 @@
 		}
 	}
 
-	/*
-	function transfer($from, $to, $amount, $user)
-		{
-		try {
-			$dbh = connectDB();
-			$dbh->beginTransaction();
-			// check if there are enough balance in the from account
-			$statement = $dbh->prepare("select balance from lab8_accounts where account_no=:from ");
-			$statement->bindParam(":from", $from);
-			$result = $statement->execute();
-			$row = $statement->fetch();
-			// if the from account exists
-			if ($row) {
-				$currentBalance = $row[0];
-				if ($currentBalance < $amount) {
-					$dbh->rollBack();
-					$dbh = null;
-					return "Not enough balance in $from";
-				}
-			} else {
-				$dbh->rollBack();
+	function set_password($username, $password) {
+		if($_SESSION["employee"]) {
+			try {
+				$dbh = connectDB();
+				$hashed = hash('sha256', $password);
+				$statement = $dbh->prepare("UPDATE Employee set password = :password WHERE username = :username");
+				$statement->bindParam(':password', $hashed);
+				$statement->bindParam(':username', $username);
+				$statement->execute();
+				$statement = $dbh->prepare("UPDATE Employee set flag = 0 WHERE username = :username");
+				$statement->bindParam(':username', $username);
+				$statement->execute();
+				return 
 				$dbh = null;
-				return "Account $from does not exist";
+			} catch (PDOException $e) {
+				print "Error! " . $e->getMessage() . "<br/>";
+				die();
 			}
-			// withdraw the money from the source account
-			$statement = $dbh->prepare("update lab8_accounts set balance = balance - :amount " .
-					"where account_no=:from");
-			$statement->bindParam(":from", $from);
-			$statement->bindParam(":amount", $amount);
-			$statement->execute();
-			//find the rowcount that has been updated
-			$rowCount = $statement->rowCount();
-			if ($rowCount != 1) {
-				$dbh->rollback();
-				return "Something is not right because the total number of rows that will be affected is " . $rowCount;
+		} else {
+			try {
+				$dbh = connectDB();
+				$hashed = hash('sha256', $passwd);
+				$statement = $dbh->prepare("UPDATE Customer set password = :password WHERE username = :username");
+				$statement->bindParam(':password', $hashed);
+				$statement->bindParam(':username', $username);
+				$statement->execute();
+				return $statement->fetch(PDO::FETCH_ASSOC); 
+				$dbh = null;
+			} catch (PDOException $e) {
+				print "Error! " . $e->getMessage() . "<br/>";
+				die();
 			}
-
-			// withdraw the money from the source account
-			$statement = $dbh->prepare("update lab8_accounts set balance = balance + :amount " .
-					"where account_no=:to");
-			$statement->bindParam(":to", $to);
-			$statement->bindParam(":amount", $amount);
-			$statement->execute();
-			//find the rowcount that has been updated
-			$rowCount = $statement->rowCount();
-			if ($rowCount != 1) {
-				$dbh->rollback();
-				return "Something is not right because the total number of rows that will be affected is " . $rowCount;
-			}
-			
-			$dbh->commit();
-			return "Money has been transfered successfully";
-		} catch (Exception $e) {
-			$dbh->rollBack();
-			echo "Failed: " . $e->getMessage();
 		}
 	}
-	*/
+
+	
 
 	function unique_user($username) {
 		try {

@@ -1,6 +1,18 @@
 <?php
 session_start();
 
+if (isset($_POST["logout"])) {
+    unset($_SESSION["username"]);
+    unset($_SESSION["employee"]);
+    session_destroy();
+    header("Location: login.php");
+    exit;
+}
+
+if (isset($_POST["change_pass"])) {
+    header("Location: change_pass.php");
+}
+
 if (!isset($_SESSION["username"])) {
     header("LOCATION:login.php");
 
@@ -8,16 +20,10 @@ if (!isset($_SESSION["username"])) {
 }  else {
     echo '<p align="right"> Welcome ' .$_SESSION["username"].'</p>';
 ?>
-<?php
-
-
-
-
-?>
-    
-    
-    <form method="post" action = "login.php" style="text-align: right">
-        <input type="submit" value="logout" name="logout">
+  
+    <form method="post" action = "emp_main.php" style="text-align: right">
+        <input type="submit" value="logout" name="logout"><br>
+        <input type="submit" value="change password" name="change_pass">
     </p>
     </form> 
 <?php
