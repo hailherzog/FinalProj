@@ -166,7 +166,7 @@
 		}
 
 		$dbh = null;
-}
+	}
 
 
 	function get_orders($customer_id) {
