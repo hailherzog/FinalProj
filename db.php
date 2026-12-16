@@ -265,7 +265,7 @@
 			$statement->closecurser();
 
 			$result = dbh->query("SELECT @order_id AS order_id, @out_of_stock AS out_of_stock") -> fetch(PDO::FETCH_ASSOC);
-			return
+			return;
 
 		} catch (PDOException $e) {
 			print "Error!" . $e->getMessage() . "<br/>";
