@@ -143,6 +143,7 @@
 	}
 
 	function add_to_cart($customer_id, $product_id) {
+
 		
 	}
 
@@ -248,6 +249,23 @@
 			$statement->bindParam(":las", $las);
 			$statement->bindParam(":firs", $firs);
 			$statement->execute();
+
+		} catch (PDOException $e) {
+			print "Error!" . $e->getMessage() . "<br/>";
+			die();
+		}
+	}
+
+	function order($customer_id) {
+		try {
+			$dbh = connectDB();
+			$statement = $dbh->prepare("CALL checkout(:customer_id, @order_id, @p_out_of_stock_product)");
+			$statement->bindParam(":customer_if", $customer_id);
+			$statement->execute();
+			$statement->closecurser();
+
+			$result = dbh->query("SELECT @order_id AS order_id, @out_of_stock AS out_of_stock") -> fetch(PDO::FETCH_ASSOC);
+			return
 
 		} catch (PDOException $e) {
 			print "Error!" . $e->getMessage() . "<br/>";
