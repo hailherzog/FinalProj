@@ -25,10 +25,6 @@
                     header("Location: change_pass.php");
                 }
 
-                if (isset($_POST["add-cart"])) {
-                    
-                }
-
                 if (!isset($_SESSION["username"])) {
                     ?>
                     <div class="header-right">
@@ -120,6 +116,9 @@
                                                 <input type="submit" name="add-cart" value="Add To Cart">
                                             </form>
                                         <?php
+                                        if (isset($_POST["add-cart"])) {
+                                            add_to_cart($_SESSION['customer_id'], $product['product_id']);
+                                        }
                                     }
                                 ?>
                             </div>
