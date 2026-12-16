@@ -348,4 +348,34 @@
 			die();
 		}
 	}
+	function get_hist_products($product_id)
+	{
+		try {
+			$dbh = connectDB();
+
+			$statement = $dbh->prepare("
+				SELECT
+					ph.history_id,
+					ph.action_preformed,
+					ph.time_done,
+					ph.old_price,
+					ph.new_price,
+					ph.old_stock,
+					ph.new_stock
+				FROM Product_history ph
+				JOIN Change_data cd
+					ON ph.history_id = cd.history_id
+				WHERE cd.product_id = :product_id
+			");
+
+			$statement->bindParam(':product_id', $product_id, PDO::PARAM_INT);
+			$statement->execute();
+
+			return $statement->fetchAll(PDO::FETCH_ASSOC);
+
+		} catch (PDOException $e) {
+			die('Error: ' . $e->getMessage());
+		}
+	}
+	
 ?>
