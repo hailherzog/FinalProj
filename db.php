@@ -86,11 +86,14 @@
 				$statement->bindParam(':product_id', $product_id);
 				$statement->bindParam(':new_price', $new_price);
 				$statement->execute();
-				return $statement->fetch(PDO::FETCH_ASSOC);
-				$dbh = null;
+				return $statement->rowCount() > 0;
+				
 		} catch (PDOException $e) {
 			print "Error! " . $e->getMessage() . "<br/>";
+			print"<pre>" . $e->getTraceAsString() . "</pre>";
 			die();
+		} finally {
+			$dbh = null;
 		}
 	}
 

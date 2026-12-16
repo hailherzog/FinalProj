@@ -114,13 +114,16 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['Change_Price']) && isset($_POST['price'])) {
         $newPrice = $_POST['price'];
-        update_products($selectedProduct['product_id'], $newPrice);
-        echo '<p align="right">Update done ' . htmlspecialchars($_SESSION['username']) . '</p>';
+        if($newPrice != NULL)
+            update_products($selectedProduct['product_id'], $newPrice);
+            echo '<p align="right">Update done ' . htmlspecialchars($_SESSION['username']) . '</p>';
     }
 
     if (isset($_POST['Change_Stock']) && isset($_POST['stock'])) {
         $newStock = $_POST['stock'];
-        update_products($selectedProduct['product_id'], $newStock);
+        if($newStock != NULL)
+            update_stock($selectedProduct['product_id'], $newStock);
+            echo '<p align="right">Update done ' . htmlspecialchars($_SESSION['username']) . '</p>';
     }
 }
 ?>
